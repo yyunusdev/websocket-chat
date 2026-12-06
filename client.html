@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Echo Test</title>
+</head>
+<body>
+  <h1>Echo Test</h1>
+  <input id="mesaj" type="text" placeholder="Mesaj yaz">
+  <button id="gonder">Gönder</button>
+  <ul id="liste"></ul>
+
+ <script>
+  const liste = document.getElementById("liste");
+  const kutu = document.getElementById("mesaj");
+  const buton = document.getElementById("gonder");
+  const ws = new WebSocket("ws://localhost:8765");
+
+  function satirEkle(yazi) {
+    const satir = document.createElement("li");
+    satir.textContent = yazi;
+    liste.appendChild(satir);
+  }
+
+  ws.onopen = function () {
+    satirEkle("Bağlandı");
+  };
+
+  ws.onmessage = function (olay) {
+    satirEkle("Geldi: " + olay.data);
+  };
+
+  buton.onclick = function () {
+    ws.send(kutu.value);
+    kutu.value = "";
+  };
+</script> 
+</body>
+</html>
